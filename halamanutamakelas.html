@@ -1,0 +1,484 @@
+ <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WELCOME TO XI.D COMUNITY - WEB KELAS</title>
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome untuk ikon -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding-top: 20px;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            text-align: center;
+        }
+        .header img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 5px solid rgba(255,255,255,0.3);
+            margin-bottom: 20px;
+        }
+        .section-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: box-shadow 0.3s ease;
+            margin-bottom: 30px;
+        }
+        .section-card:hover { box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
+        .section-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 20px;
+            font-weight: 600;
+        }
+        .structure-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            margin: 10px;
+            transition: transform 0.3s ease;
+        }
+        .structure-card:hover { transform: translateY(-5px); }
+        .structure-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid white;
+            margin-bottom: 10px;
+        }
+        .member-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        .member-card {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        .member-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            padding: 20px;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        .gallery-item:hover { transform: scale(1.05); }
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-overlay i { color: white; font-size: 2rem; }
+        /* Modal untuk Foto */
+        .modal-img { max-width: 100%; max-height: 80vh; }
+        @media (max-width: 768px) {
+            .member-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Kelas -->
+    <div class="container">
+        <div class="header">
+            <img src="/images/walas.png" alt="Foto Kelas" class="img-fluid">
+            <h1 class="mb-2">Kelas XI.D</h1>
+            <p class="mb-0">Wali Kelas: Pak Syahid Andy, S.Pd.</p>
+            <p class="mb-0 opacity-75">Tahun Ajaran 2025/2026 - Bersama Kita Berprestasi!</p>
+        </div>
+
+        <!-- Struktur Organisasi -->
+        <div class="section-card">
+            <div class="section-header">
+                <h3><i class="fas fa-sitemap me-2"></i>Struktur Organisasi Kelas</h3>
+            </div>
+            <div class="row p-4">
+                <!-- Ketua Kelas -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="structure-card">
+                        <img src="https://picsum.photos/80/80?random=2" alt="Ketua Kelas">
+                        <h6 class="mb-1">Ridho Artha</h6>
+                        <p class="mb-0 small">Ketua Kelas</p>
+                        <i class="fas fa-crown text-warning mt-2"></i>
+                    </div>
+                </div>
+                <!-- Wakil Ketua -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="structure-card">
+                        <img src="/images/wakil.jpg" alt="Wakil Ketua">
+                        <h6 class="mb-1">Rizky abdul mustajab</h6>
+                        <p class="mb-0 small">Wakil Ketua Kelas</p>
+                        <i class="fas fa-star text-warning mt-2"></i>
+                    </div>
+                </div>
+                <!-- Bendahara 1 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="structure-card">
+                        <img src="https://picsum.photos/80/80?random=4" alt="Bendahara 1">
+                        <h6 class="mb-1">damara</h6>
+                        <p class="mb-0 small">Bendahara 1</p>
+                        <i class="fas fa-wallet text-success mt-2"></i>
+                    </div>
+                </div>
+                <!-- Bendahara 2 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="structure-card">
+                        <img src="https://picsum.photos/80/80?random=5" alt="Bendahara 2">
+                        <h6 class="mb-1">nazwa</h6>
+                        <p class="mb-0 small">Bendahara 2</p>
+                        <i class="fas fa-wallet text-success mt-2"></i>
+                    </div>
+                </div>
+                <!-- Sekretaris 1 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="structure-card">
+                        <img src="https://picsum.photos/80/80?random=6" alt="Sekretaris 1">
+                        <h6 class="mb-1">sarifatul</h6>
+                        <p class="mb-0 small">Sekretaris 1</p>
+                        <i class="fas fa-file-alt text-info mt-2"></i>
+                    </div>
+                </div>
+                <!-- Sekretaris 2 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="structure-card">
+                        <img src="https://picsum.photos/80/80?random=7" alt="Sekretaris 2">
+                        <h6 class="mb-1">asti</h6>
+                        <p class="mb-0 small">Sekretaris 2</p>
+                        <i class="fas fa-file-alt text-info mt-2"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Daftar Anggota (36 Orang) -->
+        <div class="section-card">
+            <div class="section-header">
+                <h3><i class="fas fa-users me-2"></i>Daftar Anggota Kelas (36 Siswa)</h3>
+            </div>
+            <div class="member-grid">
+                <!-- Contoh 9 anggota pertama; ulangi pola untuk 36 (atau gunakan loop di backend) -->
+                <div class="member-card">
+                    <img src="/images/adam.jpg" alt="Anggota 1">
+                    <h6 class="mb-0">Adam Marvel</h6>
+                    <p class="text-muted small">Absen : 1</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=9" alt="Anggota 2">
+                    <h6 class="mb-0">Hendra Wijaya</h6>
+                    <p class="text-muted small">Absen: 2</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=10" alt="Anggota 3">
+                    <h6 class="mb-0">Indah Sari</h6>
+                    <p class="text-muted small">Absen 3</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=11" alt="Anggota 4">
+                    <h6 class="mb-0">Joko Widodo</h6>
+                    <p class="text-muted small">Absen 4</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=12" alt="Anggota 5">
+                    <h6 class="mb-0">Kartika Dewi</h6>
+                    <p class="text-muted small">Absen 5</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=13" alt="Anggota 6">
+                    <h6 class="mb-0">Larasati</h6>
+                    <p class="text-muted small">Absen 6</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=14" alt="Anggota 7">
+                    <h6 class="mb-0">Maman Suparman</h6>
+                    <p class="text-muted small">Absen 7</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=15" alt="Anggota 8">
+                    <h6 class="mb-0">Nadia Fitri</h6>
+                    <p class="text-muted small">Absen 8</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=16" alt="Anggota 9">
+                    <h6 class="mb-0">Oscar Rahman</h6>
+                    <p class="text-muted small">Absen 9</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=16" alt="Anggota 9">
+                    <h6 class="mb-0">Oscar Rahman</h6>
+                    <p class="text-muted small">Absen 10</p>
+                </div>
+                <div class="member-card">
+                    <img src="/images/adam.jpg" alt="Anggota 1">
+                    <h6 class="mb-0">Adam Marvel</h6>
+                    <p class="text-muted small">Absen : 1</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=9" alt="Anggota 2">
+                    <h6 class="mb-0">Hendra Wijaya</h6>
+                    <p class="text-muted small">Absen: 2</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=10" alt="Anggota 3">
+                    <h6 class="mb-0">Indah Sari</h6>
+                    <p class="text-muted small">Absen 3</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=11" alt="Anggota 4">
+                    <h6 class="mb-0">Joko Widodo</h6>
+                    <p class="text-muted small">Absen 4</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=12" alt="Anggota 5">
+                    <h6 class="mb-0">Kartika Dewi</h6>
+                    <p class="text-muted small">Absen 5</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=13" alt="Anggota 6">
+                    <h6 class="mb-0">Larasati</h6>
+                    <p class="text-muted small">Absen 6</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=14" alt="Anggota 7">
+                    <h6 class="mb-0">Maman Suparman</h6>
+                    <p class="text-muted small">Absen 7</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=15" alt="Anggota 8">
+                    <h6 class="mb-0">Nadia Fitri</h6>
+                    <p class="text-muted small">Absen 8</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=16" alt="Anggota 9">
+                    <h6 class="mb-0">Oscar Rahman</h6>
+                    <p class="text-muted small">Absen 9</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=16" alt="Anggota 9">
+                    <h6 class="mb-0">Oscar Rahman</h6>
+                    <p class="text-muted small">Absen 10</p>
+                </div>
+                <div class="member-card">
+                    <img src="/images/adam.jpg" alt="Anggota 1">
+                    <h6 class="mb-0">Adam Marvel</h6>
+                    <p class="text-muted small">Absen : 1</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=9" alt="Anggota 2">
+                    <h6 class="mb-0">Hendra Wijaya</h6>
+                    <p class="text-muted small">Absen: 2</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=10" alt="Anggota 3">
+                    <h6 class="mb-0">Indah Sari</h6>
+                    <p class="text-muted small">Absen 3</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=11" alt="Anggota 4">
+                    <h6 class="mb-0">Joko Widodo</h6>
+                    <p class="text-muted small">Absen 4</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=12" alt="Anggota 5">
+                    <h6 class="mb-0">Kartika Dewi</h6>
+                    <p class="text-muted small">Absen 5</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=13" alt="Anggota 6">
+                    <h6 class="mb-0">Larasati</h6>
+                    <p class="text-muted small">Absen 6</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=14" alt="Anggota 7">
+                    <h6 class="mb-0">Maman Suparman</h6>
+                    <p class="text-muted small">Absen 7</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=15" alt="Anggota 8">
+                    <h6 class="mb-0">Nadia Fitri</h6>
+                    <p class="text-muted small">Absen 8</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=16" alt="Anggota 9">
+                    <h6 class="mb-0">Oscar Rahman</h6>
+                    <p class="text-muted small">Absen 9</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=16" alt="Anggota 9">
+                    <h6 class="mb-0">Oscar Rahman</h6>
+                    <p class="text-muted small">Absen 10</p>
+                </div>
+                <div class="member-card">
+                    <img src="/images/adam.jpg" alt="Anggota 1">
+                    <h6 class="mb-0">Adam Marvel</h6>
+                    <p class="text-muted small">Absen : 1</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=9" alt="Anggota 2">
+                    <h6 class="mb-0">Hendra Wijaya</h6>
+                    <p class="text-muted small">Absen: 2</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=10" alt="Anggota 3">
+                    <h6 class="mb-0">Indah Sari</h6>
+                    <p class="text-muted small">Absen 3</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=11" alt="Anggota 4">
+                    <h6 class="mb-0">Joko Widodo</h6>
+                    <p class="text-muted small">Absen 4</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=12" alt="Anggota 5">
+                    <h6 class="mb-0">Kartika Dewi</h6>
+                    <p class="text-muted small">Absen 5</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://picsum.photos/100/100?random=13" alt="Anggota 6">
+                    <h6 class="mb-0">Larasati</h6>
+                    <p class="text-muted small">Absen 6</p>
+                </div>
+                <!-- Ulangi untuk 27 anggota lagi dengan random picsum dan nama dummy, misalnya: Petra, Qori, dll. Untuk singkat, saya potong di sini. Di produksi, gunakan loop JS atau backend. -->
+                <!-- Contoh tambahan (salin dan modifikasi): -->
+                <!-- <div class="member-card"> ... </div> untuk total 36 -->
+            </div>
+            <div class="text-center p-3">
+                <p class="text-muted">XI.D BOMBARDIR<a href="#" class="text-primary"></a></p>
+            </div>
+        </div>
+
+        <!-- Galeri Foto Momen -->
+        <div class="section-card">
+            <div class="section-header">
+                <h3><i class="fas fa-images me-2"></i>Momen Kelas Kami</h3>
+            </div>
+            <div class="gallery-grid">
+                <!-- 9 Foto Placeholder; tambah lebih banyak jika perlu -->
+                <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#photoModal" onclick="setModalImg('https://picsum.photos/800/600?random=17')">
+                    <img src="/images/momen 1.jpg" alt="Momen 1">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#photoModal" onclick="setModalImg('https://picsum.photos/800/600?random=18')">
+                    <img src="/images/momen 2.jpg" alt="Momen 2">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#photoModal" onclick="setModalImg('https://picsum.photos/800/600?random=19')">
+                    <img src="/images/momen 3.jpg" alt="Momen 3">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#photoModal" onclick="setModalImg('https://picsum.photos/800/600?random=20')">
+                    <img src="/images/momen 4.jpg" alt="Momen 4">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#photoModal" onclick="setModalImg('https://picsum.photos/800/600?random=21')">
+                    <img src="/images/momen 5.jpg" alt="Momen 5">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#photoModal" onclick="setModalImg('https://picsum.photos/800/600?random=22')">
+                    <img src="/images/momen 6.jpg" alt="Momen 6">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#photoModal" onclick="setModalImg('https://picsum.photos/800/600?random=23')">
+                    <img src="/images/momen 7.jpg" alt="Momen 7">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#photoModal" onclick="setModalImg('https://picsum.photos/800/600?random=23')">
+                    <img src="/images/momen 8.jpg" alt="Momen 8">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                 </div>
+                 <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#photoModal" onclick="setModalImg('https://picsum.photos/800/600?random=22')">
+                    <img src="/images/momen 9.jpg" alt="Momen 9">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#photoModal" onclick="setModalImg('https://picsum.photos/800/600?random=23')">
+                    <img src="/images/momen 10.jpg" alt="Momen 10">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#photoModal" onclick="setModalImg('https://picsum.photos/800/600?random=23')">
+                    <img src="/images/momen 11.jpg" alt="Momen 11">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                 </div>
+                 <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#photoModal" onclick="setModalImg('https://picsum.photos/800/600?random=23')">
+                    <img src="/images/momen 12.jpg" alt="Momen 12">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                 </div>
+                <div class="gallery-item" data-bs-toggle="
